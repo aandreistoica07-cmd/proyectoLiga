@@ -14,14 +14,18 @@ public class BaseDatos {
     // Datos de conexión de XAMPP. La base de datos "liga" se crea sola la primera vez.
     private static final String URL = "jdbc:mariadb://localhost:3306/liga?createDatabaseIfNotExist=true";
     private static final String USUARIO = "root";
-    private static final String PASSWORD = "";
+    private static final String PASSWORD = "dam2026";
 
     /*
      * Abre una conexión con DriverManager.getConnection usando las tres constantes de arriba.
      * Quien pide la conexión se encarga de cerrarla (con try-with-resources).
      */
     public static Connection getConnection() throws SQLException {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        
+        Connection con = DriverManager.getConnection(URL,USUARIO,PASSWORD);
+
+
+       return con;
     }
 
     /**

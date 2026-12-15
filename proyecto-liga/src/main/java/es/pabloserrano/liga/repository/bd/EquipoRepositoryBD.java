@@ -33,7 +33,27 @@ public class EquipoRepositoryBD implements EquipoRepository {
      */
     @Override
     public int save(Equipo e) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        String insertar = "INSERT INTO equipo (nombre, ciudad) VALUES (?, ?)";
+        try (Connection con = BaseDatos.getConnection();
+             PreparedStatement psinsertar = con.prepareStatement(insertar, Statement.RETURN_GENERATED_KEYS)) {
+            psinsertar.setString(1, e.getNombre());
+            psinsertar.setString(2, e.getCiudad());
+
+            if (psinsertar.executeUpdate() != 1) {
+                throw new SQLException("Error al insertar el equipo");
+            }
+
+            try (ResultSet rs = psinsertar.getGeneratedKeys()) {
+                if (!rs.next()) {
+                    throw new SQLException("No se generó el id del equipo");
+                }
+                int idGenerado = rs.getInt(1);
+                e.setId(idGenerado);
+                return idGenerado;
+            }
+        } catch (SQLException ex) {
+            throw new RuntimeException(ex);
+        }
     }
 
     /*
